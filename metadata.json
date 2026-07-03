@@ -1,5 +1,5 @@
 {
-  "name": "NyayaSetu - Digital Legal System",
-  "description": "A next-generation automated legal platform replacing traditional processes with AI-driven efficiency, Indian Constitution compliance, and secure case management.",
-  "requestFramePermissions": []
+  "name": "Shravya Guide - AI Geo-Locked Tour Guide",
+  "description": "An AI-powered tour guide whose heritage guides unlock only when the device is physically inside a location's geofence, delivering immersive audio narration and animated scenes of each wonder.",
+  "requestFramePermissions": ["geolocation"]
 }

@@ -1,63 +1,67 @@
+// Core domain types for Shravya Guide — the AI-powered, geofenced tour guide.
 
-export enum ViewState {
-  HOME = 'HOME',
-  ADVOCATES = 'ADVOCATES',
-  DASHBOARD = 'DASHBOARD',
-  FILE_CASE = 'FILE_CASE',
-  LOGIN = 'LOGIN'
+export interface GeoPoint {
+  lat: number;
+  lng: number;
 }
 
-export interface UserProfile {
+export type AnimationKind = 'taj' | 'sea' | 'tower' | 'ruins' | 'palace' | 'fort';
+
+export type LocationCategory =
+  | 'Monument'
+  | 'Palace'
+  | 'Heritage'
+  | 'Fort'
+  | 'Temple';
+
+export interface TourLocation {
   id: string;
   name: string;
-  type: 'Client' | 'Advocate' | 'Judge';
-  phone: string;
-  email: string;
-  role: UserRole;
-  specialization?: string;
-  experience?: number;
-  barCouncilId?: string;
-  imageUrl?: string;
-  rating?: number;
+  city: string;
+  region: string;
+  emoji: string;
+  category: LocationCategory;
+  /** Geofence centre. */
+  center: GeoPoint;
+  /** Geofence radius in metres. Device must be within this to unlock. */
+  radiusMeters: number;
+  tagline: string;
+  /** Short blurb shown on the card. */
+  summary: string;
+  /** Long narration script used for the audio guide. */
+  narration: string;
+  facts: string[];
+  /** Whether this guide also has an animated visual scene. */
+  hasAnimation: boolean;
+  animation: AnimationKind;
+  /** Tailwind gradient classes used to theme the card/scene. */
+  gradient: string;
+  accent: string;
 }
 
-export interface Advocate {
-  id: string;
-  name: string;
-  specialization: string;
-  experience: number;
-  imageUrl: string;
-  rating: number;
-  barCouncilId: string;
+export type GeoStatus =
+  | 'idle'
+  | 'locating'
+  | 'ready'
+  | 'error'
+  | 'denied'
+  | 'unsupported';
+
+export interface GeoState {
+  status: GeoStatus;
+  position: GeoPoint | null;
+  accuracy: number | null;
+  error: string | null;
+  /** True when the position is being simulated (dev / demo mode). */
+  simulated: boolean;
 }
 
-export interface Case {
-  id: string;
-  title: string;
-  type: string;
-  status: 'Draft' | 'Pending Advocate Review' | 'Filed in Court' | 'Hearing Scheduled' | 'Verdict Declared';
-  lastUpdate: string;
-  nextHearing?: string;
-  description?: string;
-  plaintiffName?: string;
-  defendantName?: string;
-  phone?: string;
-  documents?: string[];
-  advocateId?: string; // The advocate assigned
-  judgeId?: string; // The judge assigned
-  verdict?: string; // Final judgment text
-  judgeNotes?: string; // Internal notes or hearing details
+export interface ZoneInfo {
+  location: TourLocation;
+  distanceMeters: number;
+  unlocked: boolean;
 }
 
-export interface ChatMessage {
-  id: string;
-  role: 'user' | 'model';
-  text: string;
-  timestamp: Date;
-}
+export type SpeechStatus = 'idle' | 'playing' | 'paused';
 
-export enum UserRole {
-  CLIENT = 'CLIENT',
-  ADVOCATE = 'ADVOCATE',
-  JUDGE = 'JUDGE'
-}
+export type NarrationSource = 'ai' | 'builtin';
